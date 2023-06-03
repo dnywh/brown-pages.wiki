@@ -58,6 +58,37 @@ Despite those above flaws, the Eleventy Navigation plugin seems to have the best
 
 ## Permalinks
 
+### Countries in permalinks
+
+There is one more bit of repetition not explained above: every guide must have a `country` property in their frontmatter like so:
+
+```
+eleventyNavigation:
+  key: Cusco
+  parent: Peru
+country: Peru
+```
+
+This is because I have designed each guide’s URL to look like this:
+
+```
+https://brownpages.org/country/place
+```
+
+Which, in guides.json, is constructed like so:
+
+```json
+"permalink": "/{{ country | slugify }}/{{ title | slugify }}/",
+```
+
+The `country` key and value cannot (within my abilities) be programmatically extracted from the `eleventyNavigation.parent` because the `parent` is not always the country. I imagine that future improvement looks something like this:
+
+1. Do some JavaScript logic like ”go up the family tree to the oldest(?) relative for each guide and assume that is the country”
+2. Do that logic for each guide
+3. Somehow apply that permalink programmatically outside of guides.json, except for countries (the oldest parent) themselves
+4. Remove the now-redundant `country` key
+
+### Hiding redundant pages
 As mentioned above, some guide pages must be created simply so its children can survive. It’s just how the Eleventy Navigation plugin works. But what if you don’t want these pages to show up on the site? We use the built in frontmatter property to handle that:
 
 ```
