@@ -60,7 +60,7 @@ Despite those above flaws, the Eleventy Navigation plugin seems to have the best
 
 ### Countries in permalinks
 
-There is one more bit of repetition not explained above: every guide must have a `country` property in their frontmatter like so:
+There is one more bit of repetition not explained above: every guide (and [hub](https://github.com/dnywh/brown-pages/wiki/Stubs,-Hubs,-and-Drafts#hubs) must have a `country` property in their frontmatter like so:
 
 ```
 eleventyNavigation:
