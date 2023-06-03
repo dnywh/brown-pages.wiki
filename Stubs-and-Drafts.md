@@ -6,4 +6,8 @@ Stubs are marked in guide page frontmatter like so:
 stub: true
 ```
 
-Stubs sometimes contain draft content so their body (everything after the frontmatter) is hidden when building the site.
+Remove the above `stub` frontmatter line when the page is no longer a stub.
+
+## Drafts
+We avoid committing and publishing draft guide content to the site, despite the above `stub` feature making it easy to do so (given the content won't be published). Keep draft guide content in Notion until it is ready for the world
+
