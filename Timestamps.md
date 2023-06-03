@@ -1,5 +1,3 @@
-Here's how we handle time on Brown Pages.
-
 ## General timestamps
 These are formatted as absolute dates in plain language, using the following `Intl.DateTimeFormat` options:
 
@@ -13,6 +11,7 @@ These are formatted as absolute dates in plain language, using the following `In
     });
 ```
 
+Note that the above example uses a hardcoded `'en-GB'`. We only use that when we have to, and use `navigator.language` wherever possible. That way we can match how users expect time, dates, or text to be written or formatted.
 
 ## Content timestamps
 We format content update timestamps relatively client-side if a user has JavaScript enabled (as per our progressive enhancement principles). Otherwise we show a readable, fixed-date, format like the above.
@@ -33,4 +32,3 @@ const formattedDate = formatDate(isoDate)
 item.textContent = formattedDate
 ```
 
-We use `navigator.language` where possible (instead of `'en-GB'` or `'en-US'`).
