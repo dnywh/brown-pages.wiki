@@ -1,3 +1,9 @@
-Some areas warrant a publicly-live page despite not having useful content. This is so members of the public can find these pages and (hopefully) contribute content. We call these pages ‘stubs’, like they do on Wikipedia.
+Some physical areas warrant a publicly-live guide page despite not yet containing useful content. This is so members of the public can find these pages and (hopefully) contribute content. We call these pages ‘stubs’, like they do on Wikipedia.
 
-Stubs are really just public drafts so we mark them as such. The guide layout (guide.njk) knows to the standard “this is a stub” callout by looking for `draft: true` in guide frontmatter.
+Stubs are marked in guide page frontmatter like so:
+
+```
+stub: true
+```
+
+Stubs sometimes contain draft content so their body (everything after the frontmatter) is hidden when building the site.
