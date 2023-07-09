@@ -110,3 +110,16 @@ Accessing that value elsewhere, such as in a Nunjucks layout file, looks like th
 The important parts to understand from the above are:
 - `url` is used instead of (what I presumed would be) `permalink`.
 - Now that you have at least instance of a collection item (guide) with `permalink: false`, you can’t simply loop over the collection looking for `{{ entry.url }}`. You should wrap it in an `if` statement to handle ones without.
+
+### Handling duplicate place names
+Sydney has an Inner West, as does Melbourne. We handle this in plain English with the `possessive` key, as explained in [Language](../Language#possessive). To maintain unique permalinks however we need to conditionally append `possessive` to our aforementioned `permalink` default value in _guides.json_:
+
+```json
+"permalink": "/{{ country | slugify }}/{{ title | slugify }}{% if possessive %}-{{ eleventyNavigation.parent | slugify }}{% endif %}/",
+```
+
+We are using the parent value (always a city or region) to make the permalinks unique when `possessive` is true. `possessive` itself is used to differentiate from another instance of the name in the same country, so it is the perfect boolean. Now these two name clashes will be formatted as so:
+
+_australia/inner-west-sydney_
+
+_australia/inner-west-melbourne_
